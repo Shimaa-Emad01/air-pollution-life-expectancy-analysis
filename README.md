@@ -1,141 +1,228 @@
-# Urban Heat & Public Health
+# Are We Living Longer or Shorter Due to Air Pollution?
 
-### Exploring the Relationship Between Urban Heat, Green Spaces, Air Pollution, and Public Health
+## CS414 – Introduction to Data Science
 
-## Project Overview
+### Semester Project | Track 8: Public Health & Environment
 
-Urban environments are experiencing increasing environmental challenges, including rising temperatures, declining green spaces, and air pollution. These factors may be associated with serious public health consequences, particularly cardiovascular and respiratory diseases.
+## 1. Project Overview
 
-This project investigates how urban heat intensity, green space availability, and air pollution indicators are associated with cardiovascular and respiratory mortality rates.
+Air pollution is one of the major environmental challenges affecting public health worldwide. This project investigates the relationship between air pollution levels and life expectancy across different countries over time.
 
-By integrating data from multiple public sources, the project aims to identify environmental patterns, explore potential relationships, and understand how urban environmental conditions relate to public health outcomes.
+Using real-world data from multiple sources, we aim to explore whether countries with higher exposure to fine particulate matter (PM2.5) tend to have different life expectancy outcomes.
 
-## Research Question
+The project follows a complete Data Science workflow, starting with data collection and integration, followed by cleaning, missing value analysis, exploratory data analysis, statistical analysis, and visualization.
 
-**How are increasing urban temperatures and decreasing urban green spaces per capita, together with air pollution, associated with cardiovascular and respiratory mortality rates?**
+## 2. Research Question
 
-## Project Objectives
+**Main Question:**
 
-- Analyze historical temperature patterns and identify potential heatwave periods.
-- Investigate the relationship between urban green space availability and environmental conditions.
-- Explore the association between air pollution levels and public health outcomes.
-- Analyze cardiovascular and respiratory age-standardized mortality rates.
-- Integrate multiple datasets from different sources and handle inconsistencies in geographic and temporal coverage.
-- Apply data cleaning, missing-value imputation, exploratory data analysis, and statistical analysis.
-- Identify meaningful patterns and communicate findings through data visualizations.
+Are We Living Longer or Shorter Due to Air Pollution?
 
-## Data Sources
+**Analytical Question:**
 
-The project will integrate data from multiple public sources:
+How is air pollution (PM2.5) associated with life expectancy across countries over time?
 
-| Data Source | Data Provider | Purpose |
-|---|---|---|
-| Historical Weather Data | Open-Meteo Historical Weather API | Temperature trends, temperature anomalies, and heatwave indicators |
-| Mortality Data | IHME Global Burden of Disease (GBD) / WHO | Cardiovascular and respiratory mortality rates |
-| Urban Green Space Indicators | UN-Habitat | Urban green area availability and related indicators |
-| Urban Indicators | OECD / UN-Habitat | Urban density and other urban environmental indicators |
-| Air Pollution Data | Public environmental datasets / World Bank | PM2.5 exposure indicators |
+> Note: This project explores statistical associations using observational data. It does not claim to establish a direct causal relationship between air pollution and life expectancy.
 
-*Note: The final datasets, geographic coverage, reporting periods, and licenses will be verified during the data feasibility and collection stages.*
+## 3. Project Objectives
 
-## Methodology
+- Explore global air pollution and life expectancy trends.
+- Integrate datasets from different sources.
+- Identify and handle data quality issues.
+- Analyze missing values and compare imputation methods.
+- Explore relationships between PM2.5 and life expectancy.
+- Apply statistical techniques to interpret the findings.
+- Communicate results through clear visualizations.
 
-The project will follow a structured Data Science workflow:
+## 4. Data Sources
 
-1. **Data Collection**
-   - Retrieve historical weather data through the Open-Meteo API.
-   - Collect mortality and urban environmental indicators from public datasets.
-   - Store API responses locally using SQLite to support reproducibility and avoid repeated requests.
+The project uses publicly available data from multiple sources.
 
-2. **Data Cleaning and Preprocessing**
-   - Handle missing values and duplicate records.
-   - Standardize country names and ISO country codes.
-   - Convert data types and standardize date formats.
-   - Detect and investigate extreme values and outliers.
-   - Handle differences in geographic coverage and reporting years.
+| Dataset               | Source                                          | Description                                                                 |
+| --------------------- | ----------------------------------------------- | --------------------------------------------------------------------------- |
+| Life Expectancy       | CSV dataset from the selected GitHub repository | Life expectancy at birth across countries and years.                        |
+| PM2.5 Air Pollution   | World Bank API                                  | Annual mean exposure to PM2.5, measured in µg/m³.                           |
+| Additional indicators | World Bank API                                  | Urbanization and healthcare expenditure indicators, as required by Track 8. |
 
-3. **Data Integration**
-   - Combine the selected datasets using appropriate geographic and temporal identifiers.
-   - Evaluate compatibility between city-level environmental data and country-level health indicators.
-   - Document data limitations and aggregation decisions.
+**World Bank Indicators:**
 
-4. **Exploratory Data Analysis (EDA)**
-   - Examine temperature trends and heatwave patterns.
-   - Explore green space and air pollution distributions.
-   - Analyze mortality trends across locations and years.
+- PM2.5: `EN.ATM.PM25.MC.M3`
+- Urban Population (% of total): `SP.URB.TOTL.IN.ZS`
+- Current Health Expenditure (% of GDP): `SH.XPD.CHEX.GD.ZS`
 
-5. **Statistical Analysis**
-   - Investigate correlations between environmental indicators and mortality rates.
-   - Compare patterns across different locations and periods.
-   - Evaluate relationships using appropriate statistical methods.
+Source links and dataset licenses will be documented and acknowledged in the final project.
 
-6. **Data Visualization**
-   - Create visualizations to communicate environmental trends and health-related patterns.
-   - Present findings with clear labels, units, and interpretations.
+## 5. Project Workflow
 
-## Technologies & Tools
+The project will be developed through the following stages, in order:
 
-- **Programming Language:** Python
-- **Data Manipulation:** Pandas, NumPy
-- **Data Collection:** Requests, JSON, REST APIs
-- **Database:** SQLite
-- **Data Visualization:** Matplotlib, Seaborn
-- **Statistical Analysis:** SciPy, Scikit-learn
-- **Development Environment:** Jupyter Notebook / Google Colab
-- **Version Control:** Git & GitHub
+### Stage 1: Data Collection
 
-## Repository Structure
+- Identify reliable data sources.
+- Retrieve datasets from CSV files and REST APIs.
+- Preserve original raw data.
+- Document data sources and collection methods.
+
+### Stage 2: Data Integration
+
+- Combine Life Expectancy and PM2.5 datasets.
+- Use Country Code and Year as matching keys.
+- Check matching records and identify unmatched observations.
+
+### Stage 3: Data Cleaning
+
+- Inspect data types and column names.
+- Handle duplicate records.
+- Standardize country names and country codes.
+- Investigate invalid or unusual values.
+- Document all cleaning decisions.
+
+### Stage 4: Missing Values Analysis & Imputation
+
+- Identify missing values and their patterns.
+- Visualize missingness.
+- Compare different approaches:
+  - Row deletion.
+  - SimpleImputer.
+  - KNNImputer.
+- Evaluate how imputation affects data distributions and analysis results.
+
+### Stage 5: Exploratory Data Analysis (EDA)
+
+- Calculate descriptive statistics.
+- Explore distributions of PM2.5 and life expectancy.
+- Examine trends across countries and years.
+- Identify initial patterns and relationships.
+
+### Stage 6: Statistical Analysis
+
+- Apply Pearson and/or Spearman correlation.
+- Perform an appropriate statistical test.
+- Interpret the results in the context of the research question.
+- Discuss limitations and avoid unsupported causal conclusions.
+
+### Stage 7: Data Visualization
+
+- Create visualizations that communicate the main findings.
+- Include appropriate titles, labels, and measurement units.
+- Use plots to explain trends, distributions, and relationships.
+
+### Stage 8: Ethics & Final Reporting
+
+- Discuss privacy and consent considerations.
+- Identify possible bias and data representation limitations.
+- Explain how cleaning and imputation decisions may affect results.
+- Document data sources, licenses, and AI-assisted work.
+- Prepare the final report and presentation.
+
+## 6. Team Collaboration & Task Selection
+
+All team members will review the project workflow and select the stages they are interested in contributing to.
+
+Tasks will be discussed and agreed upon collaboratively rather than being permanently assigned in advance.
+
+The project stages must be completed in the defined order because later stages depend on the outputs of earlier ones.
+
+Each contribution should include:
+
+- A clear deliverable.
+- Documented code and methodology.
+- An explanation of decisions made.
+- Verification of the results.
+- An understanding of the work to support the final discussion.
+
+## 7. Tools & Technologies
+
+- Python 3
+- Google Colab / Jupyter Notebook
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- SciPy
+- Scikit-learn
+- Requests
+- World Bank REST API
+- Git & GitHub
+
+## 8. Repository Structure
 
 ```text
-Urban-Heat-Public-Health/
+Air-Pollution-Life-Expectancy/
 │
 ├── data/
 │   ├── raw/
+│   │   ├── life-expectancy.csv
+│   │   ├── pm25-air-pollution.csv
+│   │   ├── pm25_world_bank.csv
+│   │   └── pm25_world_bank_raw.json
+│   │
 │   └── processed/
 │
 ├── notebooks/
 │   ├── 01_data_collection.ipynb
-│   ├── 02_data_cleaning.ipynb
-│   ├── 03_exploratory_data_analysis.ipynb
-│   └── 04_statistical_analysis.ipynb
+│   ├── 02_data_integration.ipynb
+│   ├── 03_data_cleaning.ipynb
+│   ├── 04_missing_values.ipynb
+│   ├── 05_eda.ipynb
+│   ├── 06_statistical_analysis.ipynb
+│   └── 07_visualization.ipynb
 │
-├── src/
-│   ├── data_collection.py
-│   ├── data_cleaning.py
-│   └── data_processing.py
+├── outputs/
+│   ├── figures/
+│   └── tables/
 │
-├── database/
-│   └── weather_data.db
-│
-├── visualizations/
-│
-├── report/
-│
-├── requirements.txt
 ├── README.md
-└── .gitignore
+├── requirements.txt
+└── AI_Use_Log.md
 ```
 
-## Expected Outcomes
+*Note: The repository structure represents the planned organization. Files and notebooks will be added as the project progresses. Additional Track 8 API datasets will be included when collected.*
 
-- A multi-source integrated dataset combining environmental and health indicators.
-- An analysis of historical urban temperature patterns.
-- Insights into the relationship between green space availability, air pollution, and mortality rates.
-- Statistical findings supported by visualizations.
-- A reproducible data science workflow with documented preprocessing and analysis decisions.
+## 9. Reproducibility
 
-## Limitations
+To reproduce the project:
 
-- Data availability and reporting periods may differ across sources.
-- Environmental indicators may be available at the city level, while health indicators may be available at the national level.
-- Differences in geographic coverage and reporting methods may affect comparisons.
-- Observational analysis can identify associations but cannot establish causation.
-- Results will depend on data quality, completeness, and the selected geographic scope.
+1. Clone the repository.
+2. Install the required dependencies.
+3. Use the saved raw datasets or run the data collection notebook to retrieve the required data.
+4. Execute the notebooks in the documented workflow order.
+5. Review the generated datasets, tables, and visualizations.
 
-## Academic Context
+Install dependencies using:
 
-This project is developed as a semester project for **CS414 – Introduction to Data Science**, Faculty of Computers and Information, Tanta University, Academic Year 2026–2027.
+```bash
+pip install -r requirements.txt
+```
+
+API responses should be saved locally so that the analysis can be reproduced without repeatedly requesting data from the API.
+
+## 10. Ethical Considerations
+
+The project will address:
+
+- Data privacy and consent considerations.
+- Bias caused by unequal data availability across countries and years.
+- The impact of excluding records during cleaning.
+- The potential impact of different imputation methods.
+- Responsible interpretation of statistical findings.
+
+All sources will be acknowledged, and all AI-assisted code will be documented according to the course guidelines.
+
+## 11. Expected Outcomes
+
+By the end of this project, we aim to produce:
+
+- An integrated and documented dataset.
+- A complete data cleaning and missing value analysis pipeline.
+- Exploratory and statistical analysis results.
+- Meaningful visualizations.
+- An evidence-based discussion of the relationship between PM2.5 air pollution and life expectancy.
+- A reproducible Jupyter/Colab project.
+- A final academic report and presentation.
 
 ---
 
-**Disclaimer:** This project is intended for academic and research purposes. Findings represent statistical associations and should not be interpreted as evidence of direct causation.
+**Course:** CS414 – Introduction to Data Science
+**Track:** 8 – Public Health & Environment
+**Project Type:** Team Semester Project
