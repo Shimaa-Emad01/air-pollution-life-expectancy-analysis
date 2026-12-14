@@ -147,37 +147,16 @@ Each contribution should include:
 
 ## 8. Repository Structure
 
-```text
-Air-Pollution-Life-Expectancy/
-│
-├── data/
-│   ├── raw/
-│   │   ├── life-expectancy.csv
-│   │   ├── pm25-air-pollution.csv
-│   │   ├── pm25_world_bank.csv
-│   │   └── pm25_world_bank_raw.json
-│   │
-│   └── processed/
-│
-├── notebooks/
-│   ├── 01_data_collection.ipynb
-│   ├── 02_data_integration.ipynb
-│   ├── 03_data_cleaning.ipynb
-│   ├── 04_missing_values.ipynb
-│   ├── 05_eda.ipynb
-│   ├── 06_statistical_analysis.ipynb
-│   └── 07_visualization.ipynb
-│
-├── outputs/
-│   ├── figures/
-│   └── tables/
-│
-├── README.md
-├── requirements.txt
-└── AI_Use_Log.md
-```
+The repository keeps original inputs, processed datasets, stage code, and notebooks in separate locations:
 
-*Note: The repository structure represents the planned organization. Files and notebooks will be added as the project progresses. Additional Track 8 API datasets will be included when collected.*
+- data/raw/ contains the source CSV and World Bank API response.
+- data/processed/ contains the cleaned integrated dataset and country-name mapping.
+- Data_Cleaning/ contains the cleaning script and its report.
+- notebooks/ contains the combined collection/integration/cleaning workflow, missing-values notebook, and statistical-analysis notebook.
+- EDA_Descriptive_Statistics/, Statistical_Analysis/, and Visualization/ contain stage notes and reports.
+- requirements.txt lists the Python packages used by the project.
+
+The current notebook files are 01_02_03_data_collection_integration_cleaning.ipynb, 04_missing_values_and_imputation.ipynb, and 06_statistical_analysis.ipynb. The EDA and visualization notebooks are still pending.
 
 ## 9. Reproducibility
 
