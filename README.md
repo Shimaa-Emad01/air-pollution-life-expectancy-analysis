@@ -42,7 +42,7 @@ The project uses publicly available data from multiple sources.
 | --------------------- | ----------------------------------------------- | --------------------------------------------------------------------------- |
 | Life Expectancy       | CSV dataset from the selected GitHub repository | Life expectancy at birth across countries and years.                        |
 | PM2.5 Air Pollution   | World Bank API                                  | Annual mean exposure to PM2.5, measured in µg/m³.                           |
-| Additional indicators | World Bank API                                  | Urbanization and healthcare expenditure indicators, as required by Track 8. |
+| Additional indicators | World Bank API                                  | Planned Track 8 variables. They are not included in the current integrated dataset or notebooks yet. |
 
 **World Bank Indicators:**
 
@@ -82,9 +82,9 @@ The project will be developed through the following stages, in order:
 - Identify missing values and their patterns.
 - Visualize missingness.
 - Compare different approaches:
-  - Row deletion.
-  - SimpleImputer.
-  - KNNImputer.
+  - Global median.
+  - Country median.
+  - Country-wise linear interpolation.
 - Evaluate how imputation affects data distributions and analysis results.
 
 ### Stage 5: Exploratory Data Analysis (EDA)
@@ -145,36 +145,50 @@ Each contribution should include:
 - World Bank REST API
 - Git & GitHub
 
-## 8. Repository Structure
+## 8. Repository Structure and Notebook Guide
 
-The repository keeps original inputs, processed datasets, stage code, and notebooks in separate locations:
+- data/raw/ holds the original life-expectancy data and both PM2.5 source files.
+- data/processed/ holds matched, cleaned, imputed, and notebook-specific result files.
+- Data_Cleaning/ holds the cleaning script and its report.
+- notebooks/ holds the runnable notebooks.
+- EDA_Descriptive_Statistics/, Statistical_Analysis/, and Visualization/ hold the stage notes and reports.
 
-- data/raw/ contains the source CSV and World Bank API response.
-- data/processed/ contains the cleaned integrated dataset and country-name mapping.
-- Data_Cleaning/ contains the cleaning script and its report.
-- notebooks/ contains the combined collection/integration/cleaning workflow, missing-values notebook, and statistical-analysis notebook.
-- EDA_Descriptive_Statistics/, Statistical_Analysis/, and Visualization/ contain stage notes and reports.
-- requirements.txt lists the Python packages used by the project.
+| Notebook | Purpose | Inputs and outputs |
+|---|---|---|
+| 01_02_03_data_collection_integration_cleaning.ipynb | Collect, integrate, and clean the sources. It uses the saved World Bank CSV when available and calls the API only if that file is missing. | Reads data/raw/; writes the integrated and cleaned CSVs plus the country mapping to data/processed/, and the cleaning report to Data_Cleaning/. |
+| 04_missing_values_and_imputation.ipynb | Check missing values, compare imputation approaches, and save the imputed panel. | Reads clean_integrated_1990_2022.csv; writes imputed_1990_2022.csv in data/processed/. |
+| 05_eda_descriptive_statistics.ipynb | A cumulative EDA notebook that independently repeats integration and imputation before describing distributions, outliers, correlations, and time trends. | Reads data/raw/; writes eda_integrated_1990_2022.csv and eda_imputed_1990_2022.csv. These separate outputs leave the canonical cleaned panel intact. |
+| 06_statistical_analysis.ipynb | Test country-average PM2.5/life-expectancy correlations with Pearson and Spearman. | Reads the canonical cleaned panel from data/processed/. Results and interpretation are in the notebook and Statistical_Analysis/Readme.md. |
+| 07_visualization.ipynb | Create distribution, relationship, time-series, and Egypt plots. | Reads data/raw/ and writes visualization_results.csv to data/processed/. Plots display in the notebook. |
 
-The current notebook files are 01_02_03_data_collection_integration_cleaning.ipynb, 04_missing_values_and_imputation.ipynb, and 06_statistical_analysis.ipynb. The EDA and visualization notebooks are still pending.
+The project contains two PM2.5 series. The statistical analysis uses the World Bank series as its primary measure and reports the other series as a source sensitivity check. See the cleaning report for their differences.
 
-## 9. Reproducibility
+## 9. Run Locally
 
-To reproduce the project:
+Run the setup commands from the repository root. The virtual environment keeps project packages separate from your system Python.
 
-1. Clone the repository.
-2. Install the required dependencies.
-3. Use the saved raw datasets or run the data collection notebook to retrieve the required data.
-4. Execute the notebooks in the documented workflow order.
-5. Review the generated datasets, tables, and visualizations.
+### Windows (PowerShell)
 
-Install dependencies using:
+    py -3 -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+    .\.venv\Scripts\jupyter-lab.exe
 
-```bash
-pip install -r requirements.txt
-```
+If the Python launcher py is unavailable, use python -m venv .venv instead. To rerun the standalone cleaning script after the collection/integration notebook:
 
-API responses should be saved locally so that the analysis can be reproduced without repeatedly requesting data from the API.
+    .\.venv\Scripts\python.exe Data_Cleaning\data_cleaning.py
+
+### NixOS
+
+    python3 -m venv .venv
+    .venv/bin/python -m pip install -r requirements.txt
+    export LD_LIBRARY_PATH="$(dirname "$(gcc -print-file-name=libstdc++.so.6)")${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    .venv/bin/jupyter lab
+
+The NixOS command exposes GCC's C++ runtime library, which Jupyter needs in this environment. Windows does not need this step.
+
+Open notebooks from the project in the order shown above and run all cells. The notebooks locate repository data folders when opened from the repository root or notebooks/ directory. In Colab, they prompt for the source files or cleaned CSV when those inputs are not already available.
+
+The combined collection/integration/cleaning notebook uses the checked-in World Bank CSV, so the current dataset can be reproduced without an API request. If that CSV is removed, the notebook retrieves the indicator from the World Bank API and saves a local copy.
 
 ## 10. Ethical Considerations
 

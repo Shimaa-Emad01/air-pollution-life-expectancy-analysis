@@ -5,7 +5,10 @@ Data outputs: data/processed/clean_integrated_1990_2022.csv,
               data/processed/country_name_mapping.csv
 Report: Data_Cleaning/cleaning_report.md
 
-Run:  python3 Data_Cleaning/data_cleaning.py <input_dir> data/processed
+Run after the collection/integration notebook:
+     python3 Data_Cleaning/data_cleaning.py
+Optional input bundle:
+     python3 Data_Cleaning/data_cleaning.py <input_dir> data/processed
 """
 import sys
 from pathlib import Path
@@ -13,10 +16,39 @@ import numpy as np
 import pandas as pd
 
 project_root = Path(__file__).resolve().parent.parent
-in_dir = Path(sys.argv[1] if len(sys.argv) > 1 else "/mnt/user-data/uploads")
+in_dir = Path(sys.argv[1]).expanduser() if len(sys.argv) > 1 else project_root
 out_dir = Path(sys.argv[2] if len(sys.argv) > 2 else project_root / "data" / "processed")
 out_dir.mkdir(parents=True, exist_ok=True)
 report_path = Path(__file__).resolve().parent / "cleaning_report.md"
+
+integrated_candidates = [
+    in_dir / "integrated_matched_1990_2022.csv",
+    in_dir / "data" / "processed" / "integrated_matched_1990_2022.csv",
+    project_root / "data" / "processed" / "integrated_matched_1990_2022.csv",
+]
+integrated_path = next((path for path in integrated_candidates if path.is_file()), None)
+if integrated_path is None:
+    raise FileNotFoundError(
+        "Run the collection/integration notebook first, or provide an input directory "
+        "containing integrated_matched_1990_2022.csv."
+    )
+
+raw_candidates = [in_dir, in_dir / "data" / "raw", project_root / "data" / "raw"]
+raw_dir = next(
+    (
+        directory for directory in raw_candidates
+        if all(
+            (directory / filename).is_file()
+            for filename in ("pm25_world_bank.csv", "pm25-air-pollution.csv", "life-expectancy.csv")
+        )
+    ),
+    None,
+)
+if raw_dir is None:
+    raise FileNotFoundError(
+        "Could not find the three source CSV files beside the input dataset, in data/raw/, "
+        "or in the repository's data/raw/ directory."
+    )
 
 log = []  # report lines
 
@@ -27,10 +59,10 @@ def note(msg):
 
 
 # ----------------------------------------------------------------- load
-raw = pd.read_csv(in_dir / "integrated_matched_1990_2022.csv", encoding="utf-8-sig")
-wb = pd.read_csv(in_dir / "pm25_world_bank.csv", encoding="utf-8-sig")
-ac = pd.read_csv(in_dir / "pm25-air-pollution.csv", encoding="utf-8-sig")
-le = pd.read_csv(in_dir / "life-expectancy.csv", encoding="utf-8-sig")
+raw = pd.read_csv(integrated_path, encoding="utf-8-sig")
+wb = pd.read_csv(raw_dir / "pm25_world_bank.csv", encoding="utf-8-sig")
+ac = pd.read_csv(raw_dir / "pm25-air-pollution.csv", encoding="utf-8-sig")
+le = pd.read_csv(raw_dir / "life-expectancy.csv", encoding="utf-8-sig")
 note(f"Loaded integrated file: {raw.shape[0]} rows x {raw.shape[1]} cols")
 
 df = raw.copy()

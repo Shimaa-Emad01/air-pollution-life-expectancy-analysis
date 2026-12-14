@@ -5,3 +5,6 @@ requests
 matplotlib
 seaborn
 scikit-learn
+jupyterlab
+ipykernel
+nbclient
